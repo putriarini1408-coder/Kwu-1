@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konsultan Penilaian</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* CSS Styling */
+        :root {
+            --primary-color: #007bff; /* Biru Primer */
+            --secondary-color: #28a745; /* Hijau Aksen */
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: white;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        /* Navigasi */
+        nav {
+            background: var(--primary-color);
+            color: white;
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0 15px;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: var(--secondary-color);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero */
+        .hero {
+            background: var(--light-bg);
+            text-align: center;
+            padding: 80px 0;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+        .hero h1 {
+            color: var(--primary-color);
+        }
+
+        /* Bagian Tools */
+        .section-tools {
+            padding: 60px 0;
+            background-color: white;
+        }
+        .tool-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .tool-card {
+            background: var(--light-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-left: 5px solid var(--primary-color);
+        }
+        .tool-card h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        .tool-card label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        .tool-card input, .tool-card select, .tool-card button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .tool-card button {
+            background-color: var(--secondary-color);
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .tool-card button:hover {
+            background-color: #1e7e34;
+        }
+        .result {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px dashed var(--primary-color);
+            background-color: #e2f0ff;
+            font-weight: bold;
+        }
+        .result span {
+            color: red; /* Untuk menyorot hasil */
+        }
+
+        /* Footer */
+        footer {
+            background-color: #343a40;
+            color: white;
+            text-align: center;
+            padding: 15px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <span style="font-size: 1.5em; font-weight: bold;"></span>
+            <img src="Gambar.jpg" width="250" height="215
+            ">
+            <ul>
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#tools">Tools Interaktif</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header id="beranda" class="hero">
+        <div class="container">
+            <h1>Konsultan Penilaian Tanah & Aset Profesional</h1>
+            <p>Akurasi penilaian properti didukung oleh tenaga analisis modern.</p>
+        </div>
+    </header>
+
+    <section id="tools" class="section-tools">
+        <div class="container">
+            <h2 style="text-align: center;"><i class="fas fa-tools"></i> Tools dan Pilihan Simulasi</h2>
+            <p style="text-align: center; color: #555;">Gunakan alat bantu kami untuk estimasi awal kebutuhan **penilaian properti** Anda.</p>
+            
+            <div class="tool-grid">
+                
+                <div class="tool-card">
+                    <h3>1. Estimasi Nilai Properti (Metode Biaya)</h3>
+                    <p>Hitung estimasi nilai dengan mempertimbangkan biaya pembangunan baru.</p>
+                    <label for="luasTanah">Luas Tanah (m²):</label>
+                    <input type="number" id="luasTanah" value="">
+
+                    <label for="luasBangunan">Luas Bangunan (m²):</label>
+                    <input type="number" id="luasBangunan" value="">
+                    
+                    <label for="hargaTanah">Harga Tanah per m² (IDR):</label>
+                    <input type="number" id="hargaTanah" value="">
+
+                    <label for="hargaBangunan">Biaya Konstruksi per m² (IDR):</label>
+                    <input type="number" id="hargaBangunan" value="">
+
+                    <button onclick="hitungEstimasiNilai()">Hitung Nilai Estimasi</button>
+                    <div id="hasilNilai" class="result">Nilai Properti Estimasi: <span>-</span></div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>2. Indikasi Biaya Jasa Penilaian</h3>
+                    <p>Estimasi kasar biaya jasa berdasarkan jenis aset dan nilai.</p>
+                    <label for="jenisAset">Jenis Aset:</label>
+                    <select id="jenisAset">
+                        <option value="1.0"></option>
+                        <option value="1.5"></option>
+                        <option value="2.0"></option>
+                    </select>
+
+                    <label for="estimasiNilai">Estimasi Nilai Aset (Jutaan IDR):</label>
+                    <input type="number" id="estimasiNilai" value="">
+
+                    <button onclick="hitungBiayaJasa()">Estimasi Biaya Jasa</button>
+                    <div id="hasilBiaya" class="result">Indikasi Biaya Jasa: <span>-</span></div>
+                </div>
+
+                <div class="tool-card">
+                    <h3>3. Simulasi Kenaikan Nilai (ZNT)</h3>
+                    <p>Perkiraan sederhana kenaikan nilai tanah per tahun di lokasi Anda.</p>
+                    <label for="nilaiAwal">Nilai Tanah Awal per m² (IDR):</label>
+                    <input type="number" id="nilaiAwal" value="">
+
+                    <label for="persenNaik">Rata-rata Kenaikan Tahunan (%):</label>
+                    <input type="number" id="persenNaik" value="">
+                    
+                    <label for="tahunProyeksi">Jumlah Tahun Proyeksi:</label>
+                    <input type="number" id="tahunProyeksi" value="">
+
+                    <button onclick="hitungKenaikanNilai()">Proyeksi Nilai Masa Depan</button>
+                    <div id="hasilKenaikan" class="result">Nilai Proyeksi setelah 5 Tahun: <span>-</span></div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="container" style="text-align: center; padding-top: 0;">
+        <h2>Pilihan Layanan Konsultasi Kami</h2>
+        <div class="tool-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="tool-card" style="border-left: 5px solid #ffc107;">
+                <i class="fas fa-gavel fa-2x" style="color: #ffc107;"></i>
+                <h3>Penilaian Jaminan Kredit</h3>
+            </div>
+            <div class="tool-card" style="border-left: 5px solid #dc3545;">
+                <i class="fas fa-balance-scale fa-2x" style="color: #dc3545;"></i>
+                <h3>Penilaian Bagi Waris dan Sengketa</h3>
+            </div>
+            <div class="tool-card" style="border-left: 5px solid #17a2b8;">
+                <i class="fas fa-chart-pie fa-2x" style="color: #17a2b8;"></i>
+                <h3>Penilaian untuk Ganti Rugi Pengadaan Tanah</h3>
+            </div>
+            <div class="tool-card" style="border-left: 5px solid #6f42c1;">
+                <i class="fas fa-compass fa-2x" style="color: #6f42c1;"></i>
+                <h3>Studi Kelayakan Proyek</h3>
+            </div>
+        </div>
+    </section>
+    
+    <section id="kontak" class="hero" style="background: var(--primary-color); color: white;">
+        <div class="container">
+            <h2>Butuh Penilai Publik Profesional?</h2>
+            <p>Hubungi tim Konsultan Penilaian Tanah kami untuk konsultasi mendalam.</p>
+            <a href="mailto:info@penilaipro.com" class="cta-button" style="background-color: var(--secondary-color); color: white; padding: 12px 25px; border-radius: 5px; text-decoration: none; font-weight: bold;">Kirim Pertanyaan Sekarang</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Konsultan Penilaian, Ahli Penilaian Properti & Aset.</p>
+        </div>
+    </footer>
+
+    <script>
+        function formatRupiah(angka) {
+            var reverse = angka.toString().split('').reverse().join(''),
+            ribuan = reverse.match(/\d{1,3}/g);
+            ribuan = ribuan.join('.').split('').reverse().join('');
+            return 'IDR ' + ribuan;
+        }
+
+        // TOOL 1: Hitung Estimasi Nilai Properti Sederhana
+        function hitungEstimasiNilai() {
+            const LT = parseFloat(document.getElementById('luasTanah').value);
+            const LB = parseFloat(document.getElementById('luasBangunan').value);
+            const HT = parseFloat(document.getElementById('hargaTanah').value);
+            const HB = parseFloat(document.getElementById('hargaBangunan').value);
+
+            if (isNaN(LT) || isNaN(LB) || isNaN(HT) || isNaN(HB)) {
+                document.getElementById('hasilNilai').innerHTML = 'Masukkan semua angka dengan benar.';
+                return;
+            }
+
+            // Nilai Tanah = Luas Tanah * Harga per m²
+            const nilaiTanah = LT * HT;
+            // Nilai Bangunan = Luas Bangunan * Biaya per m²
+            const nilaiBangunan = LB * HB;
+            // Total Nilai Properti
+            const totalNilai = nilaiTanah + nilaiBangunan;
+
+            document.getElementById('hasilNilai').innerHTML = 'Nilai Properti Estimasi: <span>' + formatRupiah(totalNilai) + '</span>';
+        }
+        
+        // TOOL 2: Hitung Indikasi Biaya Jasa
+        function hitungBiayaJasa() {
+            const faktorAset = parseFloat(document.getElementById('jenisAset').value); // 1.0, 1.2, atau 1.5
+            const nilaiAsetJuta = parseFloat(document.getElementById('estimasiNilai').value);
+
+            if (isNaN(faktorAset) || isNaN(nilaiAsetJuta)) {
+                document.getElementById('hasilBiaya').innerHTML = 'Masukkan estimasi nilai aset.';
+                return;
+            }
+            
+            const nilaiAset = nilaiAsetJuta * 1000000;
+
+            // Logika Indikasi Biaya Jasa (Contoh Sederhana):
+            // Biaya Dasar (Misal 5 Juta) + (Persentase dari Nilai Aset * Faktor Jenis Aset)
+            const biayaDasar = 5000000; 
+            const persentaseNilai = 0.002; // 0.2% dari nilai aset
+            
+            const biayaVariabel = nilaiAset * persentaseNilai * faktorAset;
+            const totalBiayaIndikasi = biayaDasar + biayaVariabel;
+
+            document.getElementById('hasilBiaya').innerHTML = 'Indikasi Biaya Jasa: <span>' + formatRupiah(Math.round(totalBiayaIndikasi / 10000) * 10000) + '</span> (Pembulatan ke puluhan ribu terdekat)';
+        }
+
+        // TOOL 3: Simulasi Kenaikan Nilai (ZNT)
+        function hitungKenaikanNilai() {
+            let nilaiAwal = parseFloat(document.getElementById('nilaiAwal').value);
+            const persenNaik = parseFloat(document.getElementById('persenNaik').value) / 100;
+            const tahunProyeksi = parseInt(document.getElementById('tahunProyeksi').value);
+
+            if (isNaN(nilaiAwal) || isNaN(persenNaik) || isNaN(tahunProyeksi)) {
+                document.getElementById('hasilKenaikan').innerHTML = 'Masukkan semua nilai proyeksi dengan benar.';
+                return;
+            }
+
+            // Rumus Nilai Masa Depan (Future Value)
+            const nilaiProyeksi = nilaiAwal * Math.pow((1 + persenNaik), tahunProyeksi);
+
+            document.getElementById('hasilKenaikan').innerHTML = 'Nilai Proyeksi setelah ' + tahunProyeksi + ' Tahun: <span>' + formatRupiah(Math.round(nilaiProyeksi)) + ' per m²</span>';
+        }
+    </script>
+
+</body>
+</html>
